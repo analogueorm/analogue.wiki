@@ -1,0 +1,75 @@
+# Installation
+
+Add this line to your project's composer.json file : 
+
+```
+"Analogue/ORM": "~2.1"
+```
+
+If you're using Laravel 4, there is a specific branch for it.
+
+Laravel 4 : 
+```
+"Analogue/ORM": "~1.*"
+```
+
+Then run : 
+
+```
+composer update
+```
+
+## Usage
+
+Although Analogue is built on top of Laravel components, the package itself is framework-agnostic and can be used on its own.
+
+```php
+
+use Analogue\ORM\Analogue;
+
+require 'vendor/autoload.php';
+
+$connection = [
+    'driver'    => 'mysql',
+    'host'      => 'localhost',
+    'database'  => 'database',
+    'username'  => 'root',
+    'password'  => 'password',
+    'charset'   => 'utf8',
+    'collation' => 'utf8_unicode_ci',
+    'prefix'    => '',
+];
+
+$analogue = new Analogue($connection);
+
+```
+This will initialize the default connection for Analogue.
+
+You can use multiple database connections, by specifing a connection string. For example, you can add a sqlite database.
+
+```php
+
+$sqlite = [
+    'driver'   => 'sqlite',
+    'database' => __DIR__.'/database.sqlite',
+    'prefix'   => '',
+];
+
+$analogue->addConnection($sqlite, 'sqlite');
+
+```
+
+## Laravel 4/5 Integration
+
+If you're using Laravel, Analogue will naturally use your application's database configuration. Just add the Service Provider to config/app.php :
+
+```
+'Analogue\ORM\AnalogueServiceProvider',
+```
+
+If you're using facades, add this line to the aliases :
+
+```
+'Analogue' => 'Analogue\ORM\AnalogueFacade',
+```
+
