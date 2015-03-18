@@ -323,4 +323,4 @@ Note that setting a Relation attribute to null will have for effect to remove al
 
 ===
 
-So, we had a taste on how Analogue gives us the freedom to build our domain classes. Still, we only scratched the surface. For more examples, follow Alice in the rabbit hole, check the [Advanced recipes](#).  
+So, we had a taste on how Analogue gives us the freedom to build our domain classes. Still, we only scratched the surface. For more examples, follow Alice in the rabbit hole, check the [Advanced recipes](https://github.com/analogueorm/analogue/wiki/Advanced-Recipes).  
