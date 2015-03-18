@@ -1,4 +1,4 @@
-# Installation
+#Installation
 
 Add this line to your project's composer.json file : 
 
@@ -19,7 +19,7 @@ Then run :
 composer update
 ```
 
-## Usage
+##Usage
 
 Although Analogue is built on top of Laravel components, the package itself is framework-agnostic and can be used on its own.
 
@@ -72,4 +72,20 @@ If you're using facades, add this line to the aliases :
 ```
 'Analogue' => 'Analogue\ORM\AnalogueFacade',
 ```
+
+You can access the Analogue object from the IoC Container :
+
+```php
+
+app('analogue'); // L5
+
+$app->make('analogue'); // L4 | L5
+
+```
+
+### Authentication Driver
+
+Authentication driver for Laravel is provided in a [separate package](https://github.com/analogueorm/laravel-auth).
+
+
 
