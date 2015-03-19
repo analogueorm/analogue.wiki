@@ -1,3 +1,4 @@
+0. [Index](https://github.com/analogueorm/analogue/wiki/Index)
 1. [Installation](https://github.com/analogueorm/analogue/wiki/Installation)
 2. [Basics](https://github.com/analogueorm/analogue/wiki/Basics)
 3. [Simple ACL Tutorial](https://github.com/analogueorm/analogue/wiki/Simple-ACL-Tutorial)
