@@ -1,5 +1,3 @@
-#Installation
-
 Add this line to your project's composer.json file : 
 
 ```
