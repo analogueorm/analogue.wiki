@@ -1,8 +1,6 @@
-#A simple ACL tutorial
-
 In Analogue, the content of your database is represented in your application as **Entity** & **Collection** objects. 
 
-We'll build simple ACL where we have users, roles & permissions. A user can have only one role which grants him a set of permissions attached to that role. For more flexibility, a user can be granted additionnal permissions that are added to the one from his role.
+In this tutorial, we'll build simple ACL domain, where we have users, roles & permissions. A user can have only one role which grants him a set of permissions attached to that role. For more flexibility, a user can be granted additionnal permissions that are added to the one from his role.
 
 Our database contains 5 tables :
 
@@ -303,13 +301,15 @@ By this action we deleted the record from the user_permission pivot table, that 
 
 ```php
 
-$permissionManager->delete($resetServer);
+$permissionMapper->delete($resetServer);
 
 ```
 
 Poor Alice, she's got fired cause the losses were too big... 
 
-We have to remove her admin role. Nothing simpler.
+We have to remove her admin role. 
+
+Well, nothing simpler.
 
 ```php
 
@@ -319,7 +319,7 @@ $userMapper->store($alice);
 
 ```
 
-Note that setting a Relation attribute to null will have for effect to remove all the corresponding relationships (again not deleting the related records).
+Setting any Relation attribute to null will have for effect to remove all the corresponding relationships, weither it's a one or many relationship. (again not deleting the related records).
 
 ===
 
