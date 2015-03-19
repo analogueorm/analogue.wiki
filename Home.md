@@ -1,4 +1,4 @@
-## Documentation
+## Analogue ORM Documentation
 
 1. [Installation](https://github.com/analogueorm/analogue/wiki/Installation)
 2. [Basics](https://github.com/analogueorm/analogue/wiki/Basics)

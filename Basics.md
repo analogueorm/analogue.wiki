@@ -71,3 +71,61 @@ If you want, you can also call it statically for the same result:
 ```
 
 
+##Value Objects
+
+Value Objects are similar to entities, but they're not tied to a database table and cannot have relationships. They are used to abstract common data types/behaviour from the sole Entity.
+
+As a very simple example, we can create an Identity value object, composed of 'first_name' and 'last_name' attributes.
+
+```php
+use Analogue\ORM\ValueObject;
+
+class Identity extends ValueObject {
+
+    public function __construct($firstName, $lastName)
+    {
+        $this->first_name = $firstName;
+        $this->last_name = $lastName;
+    }
+
+}
+```
+
+Then, in the same fashion as the EntityMap, we need to create a ValueMap class, to reference mapped attributes.
+
+```php
+use Analogue\ORM\ValueObject;
+
+class IdentityMap extends ValueMap
+{
+    protected $attributes = ['first_name', 'last_name'];
+}
+
+```
+
+We can now use this Identity value object inside, let's say, a Person entity : 
+
+```php
+use Analogue\ORM\Entity;
+
+class Person extends Entity {
+    
+    public function __construct(Identity $identity)
+    {
+        $this->identity = $identity;
+    }
+
+}
+```
+
+We also need to declare the ValueObject in the entity map :
+
+```php
+use Analogue\ORM\Entity;
+
+class PersonMap extends EntityMap {
+    protected $embeddables = ['identity' => Identity::class];
+
+}
+```
+
