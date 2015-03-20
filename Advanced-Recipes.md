@@ -25,7 +25,7 @@ With Analogue, we can build a Value Object which will hold it's own length-varia
 - photos
 - songs
 
-To do so, we will create a custom class that implements the Mappable interface.
+To do so, we will create a custom class that implements the Mappable interface. Mappable interface is a set of methods used internally by analogue to map any object to a database table.
 
 Let's see what's the content of it :
 
