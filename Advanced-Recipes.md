@@ -18,14 +18,13 @@ In a traditionnal DB schema, we would have tackle this by using a separate table
 - song_metadata
 - metadatas
 
-
 With Analogue, we can build a Value Object which will hold it's own length-variable content, storing it directly in a 'metadatas' column into the photos, videos, songs tables, keeping our DB structure simpler :
 
 - videos
 - photos
 - songs
 
-To do so, we will create a custom class that implements the Mappable interface. Mappable interface is a set of methods used internally by analogue to map any object to a database table.
+To do so, we will create a custom class that implements the **Mappable** interface. Mappable interface is a set of methods used internally by analogue to map any object to a database table.
 
 Let's see what's the content of it :
 
@@ -75,7 +74,7 @@ class Meta implements Mappable {
 
     public function setEntityAttributes(array $attributes)
     {
-        $this->setEntityAttribute('metadatas' => $attributes['metadatas']);
+        $this->setEntityAttribute('metadatas',$attributes['metadatas']);
     }
     
     public function getEntityAttributes()
@@ -91,7 +90,7 @@ class Meta implements Mappable {
         }
     }
  
-    public function getEntityAttribute($key);
+    public function getEntityAttribute($key)
     {
         if($key == 'metadatas')
         {
@@ -143,7 +142,7 @@ class Meta implements Mappable {
 }
 ```
 
-This is very basic, in a more advanced version, we would likely implements ArrayAccess or ArrayIterator to make the object more 'user-friendly'.
+This is very basic, in a more advanced version, we would likely implements ArrayAccess or ArrayIterator to make the class more 'user-friendly'.
 
 Now that our Meta class is done, we can embed it into our domain objects. To do this, we need to link the 'metadatas' field to the Meta value object. Example in the VideoMap :
 
