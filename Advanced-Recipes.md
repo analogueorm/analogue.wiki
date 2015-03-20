@@ -10,16 +10,20 @@ We're building a media library application, which contains Video, Song and Photo
 
 In a traditionnal DB schema, we would have tackle this by using a separate table to store the metas using many-to-many relationships to link media to its corresponding meta fields :
 
-videos
-video_metadata
-photos
-photo_metadata
-songs
-song_metadata
-metadatas
+- videos
+- video_metadata
+- photos
+- photo_metadata
+- songs
+- song_metadata
+- metadatas
 
 
-With Analogue, we can build a Value Object which will hold it's own length-variable content, storing it directly in a 'metadatas' column into the photos, videos, songs tables.
+With Analogue, we can build a Value Object which will hold it's own length-variable content, storing it directly in a 'metadatas' column into the photos, videos, songs tables, keeping our DB structure simpler :
+
+- videos
+- photos
+- songs
 
 To do so, we will create a custom class that implements the Mappable interface.
 
