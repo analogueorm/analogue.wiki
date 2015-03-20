@@ -137,6 +137,7 @@ class Meta implements Mappable {
 
     ...
 }
+```
 
 This is very basic, in a more advanced version, we would likely implements ArrayAccess or ArrayIterator to make the object more 'user-friendly'.
 
