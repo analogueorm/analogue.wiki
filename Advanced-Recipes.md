@@ -1,6 +1,6 @@
 Here are some examples on how to use Analogue's flexible architecture to solve some common data-related tasks. 
 
-- [Creating a Metadata Entity](#Creating-a-Metadata-Value-Object)
+- [Creating a Metadata Value Object](#Creating-a-Metadata-Value-Object)
 - [Nested Entities](#Nested-Entities)
 - [Single Table inheritance](#Single-Table-Inheritance)
 
