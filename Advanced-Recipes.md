@@ -94,7 +94,7 @@ class Meta implements Mappable {
     {
         if($key == 'metadatas')
         {
-            return $this->content = unserialize($value);
+            return $this->content = serialize($value);
         }
     }
 
