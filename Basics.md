@@ -1,10 +1,12 @@
-## Entities
+##Entities
 
-Entity is an object that contains the the column values of a database record. It's also where you place the code corresponding to your business logic.
+An entity is an object representing an individual database record (row), identified by a primary key, and containing several attributes, which can be either a *database field*, a *Value Object* or a *Relationship*.
 
-Analogue ships with a base Entity class you can extend and which provides a little sugar, as the magical setters and getters or handling the Array/Json conversions. Or you can use your own Class, as long as it implements the Mappable contract which analogue relies to hydrate and retrieve the entity's attribute (you can use the MappableTrait for convenience). Choice is yours.
+Analogue ships with a base Entity class you can extend and which provides a little sugar, as the magical setters and getters, hidden attributes, and handling the Array/Json conversions. 
 
-Analogue will use the plural of the class name to select the proper database table (Product Entity => 'products' table).
+Or you can use your own Class, as long as it implements the *Mappable* contract which analogue relies to hydrate and retrieve the entity's attribute (you can use the MappableTrait for convenience). Choice is yours.
+
+Analogue will use by default the plural of the class name to select the proper database table (Product Entity => 'products' table), but you can customize it in the corresponding *EntityMap* class. 
 
 ```php
 
@@ -35,9 +37,14 @@ class Product implements Mappable {
 
 ```
 
-## Entity Maps
+>**Note** : The Mappable interface methods are only meant to be used by the Mapper. As a good pratice, you shouldn't use these methods in your own code.
 
-Entity Maps are configuration classes that sit next to the Entity, in the same namespace. They're used to define relationships, set a custom table name, and many other behaviours.
+
+##Entity Maps
+
+Entity Maps are configuration classes that sit next to the Entity, typically in the same namespace where it is autodected by Analogue, but you can of course set it up manually (see [Configuring Entity Maps](https://github.com/analogueorm/analogue/wiki/Configuring-Entity-Maps) ).
+
+They're used to define relationships, set a custom table name, and many other custom mapping behaviours.
 
 App\Product
 App\ProductMap
@@ -73,9 +80,11 @@ If you want, you can also call it statically for the same result:
 
 ##Value Objects
 
-Value Objects are similar to entities, but they're not tied to a database table and cannot have relationships. They are used to abstract common data types/behaviour from the sole Entity.
+Value Objects in Analogue are similar to entities, but they're not tied to a database table and cannot have relationships. They are used to abstract common data types/behaviour from the sole Entity.
 
-As a very simple example, we can create an Identity value object, composed of 'first_name' and 'last_name' attributes.
+By convention, Value Object's attributes are stored in the Entity's table by prefixing them with the name of the Value Object ('valueobject_attribute').
+
+As a very simple example, we can create an Identity value object, composed of 'first_name' and 'last_name' attributes. These attributes will be stored respectively in the 'identity_first_name' & 'identity_last_name' columns on the user's table.
 
 ```php
 use Analogue\ORM\ValueObject;
