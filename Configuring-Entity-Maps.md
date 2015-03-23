@@ -9,7 +9,7 @@ class ProductMap extends EntityMap {
 
 ```
 
-The EntityMap typically resides in the same namespace, alongside with the entity, where it's autodetected by Analogue :
+If the resides in the same namespace, alongside with the entity, with the 'Map' suffix, it will be autodetected by Analogue :
 
 Category
 CategoryMap
@@ -17,13 +17,21 @@ Product
 ProductMap
 ...
 
-If the EntityMap is in another namespace, you'll have to register it in order for Analogue to make the link between the Entity and its Map.
+Alternatively, you can explicitely register the class using the Analogue::register() method. 
 
 ```php
 
+// using class namespaces :
 $analogue->register(Category::class, CategoryMap::class);
 
+// or using object instances :
+$analogue->register($entity, $entityMap)
+
 ```
+
+Note : the register method has to be called when bootstrapping the application, before the first call to Analogue::mapper() on the given entity is made. 
+
+In Laravel, place them in the boot() method of your servicep provider.
 
 ##Options :
 
