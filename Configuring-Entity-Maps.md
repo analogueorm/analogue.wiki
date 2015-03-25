@@ -52,7 +52,7 @@ class ProductMap extends EntityMap {
 
 ###Primary Key
 
-Use the $table property to setup a custom table name :
+Use the $primaryKey property to setup a custom primary key :
 
 ```php
     
