@@ -258,7 +258,7 @@ The "has many through" relation provides a convenient short-cut for accessing di
 ```php
 public function posts(Country $country)
 {
-    return $this->hasManyThrough($country 'App\Post', 'App\User', 'country_id', 'user_id');
+    return $this->hasManyThrough($country, 'App\Post', 'App\User', 'country_id', 'user_id');
 }
 ```
 - (optional) *country_id: key on the User table
