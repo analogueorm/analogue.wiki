@@ -31,7 +31,7 @@ $analogue->register($entity, $entityMap)
 
 Note : the register method has to be called when bootstrapping the application, before the first call to Analogue::mapper() on the given entity is made. 
 
-In Laravel, place them in the boot() method of your servicep provider.
+In Laravel, place them in the boot() method of your service provider.
 
 ##Options :
 
