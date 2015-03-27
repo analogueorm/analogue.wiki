@@ -10,6 +10,7 @@ Laravel 4 :
 ```
 "Analogue/ORM": "~1.*"
 ```
+> Important : The L4 Branch is currently not up-to-date, improvement/bugfixes will be merged back as soon as the internal refactoring happening on dev branch is done.
 
 Then run : 
 
