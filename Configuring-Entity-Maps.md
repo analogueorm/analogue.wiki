@@ -77,11 +77,8 @@ Timestamps and SoftDeletes are supported via plugins. If you use Analogue with t
 Otherwise, you need to register them at boot time :
 
 ```php
-use Analogue\ORM\Plugins\Timestamps\TimestampsPlugin;
-use Analogue\ORM\Plugins\SoftDeletes\SoftDeletesPlugin;
-
-$analogue->registerPlugin(new TimestampsPlugin);
-$analogue->registerPlugin(new SoftDeletesPlugin);
+$analogue->registerPlugin('Analogue\ORM\Plugins\Timestamps\TimestampsPlugin');
+$analogue->registerPlugin('Analogue\ORM\Plugins\SoftDeletes\SoftDeletesPlugin');
 ```
 
 ###Timestamps 
