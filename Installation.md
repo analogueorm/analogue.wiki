@@ -86,5 +86,8 @@ $app->make('analogue'); // L4 | L5
 
 Authentication driver for Laravel is provided in a [separate package](https://github.com/analogueorm/laravel-auth).
 
+## Silex
+
+This [project](https://github.com/anthonysterling/silex-provider-analogue-orm) has a Service Provider that integrates analogue into the Silex framework.
 
 
