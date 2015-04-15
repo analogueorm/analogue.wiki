@@ -82,6 +82,16 @@ $app->make('analogue'); // L4 | L5
 
 ```
 
+### Lumen 
+
+To add Analogue support to Lumen, register the service provider in `bootstrap/app.php` :
+
+```php
+    
+$app->register('Analogue\ORM\AnalogueServiceProvider');
+
+```
+
 ### Authentication Driver
 
 Authentication driver for Laravel is provided in a [separate package](https://github.com/analogueorm/laravel-auth).
