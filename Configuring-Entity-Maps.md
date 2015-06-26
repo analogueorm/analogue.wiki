@@ -363,7 +363,7 @@ $userMapper->getEntityMap()->addRelationshipMethod('avatar', function($user, $ma
 
 If you need to inject some service into an entity, you can provide an activator() method to Analogue, which it will uses when running Query to instantiate the Entity class before hydrating.
 
-It's not generally considered good pratice, but it can prove useful in some situations where your entity logic is tighly bound to a service. Again, for maintenability, always favor tying your Entity to an Interface over a concrete implementation.
+It's not generally considered good pratice, but it can prove useful in some situations where your entity logic is tightly bound to a service. Again, for maintenability, always favor tying your Entity to an Interface over a concrete implementation.
 
 ```php
 
