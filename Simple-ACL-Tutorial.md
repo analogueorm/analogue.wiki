@@ -60,7 +60,7 @@ class User extends Entity
 }
 ```
 
-The constructor type hinting comes handy to ensure we create a user object with a valid Row object.
+The constructor type hinting comes handy to ensure we create a user object with a valid Role object.
 
 The user has no password field. We'll assume for this tutorial that the world is a beautiful place where everyone can be trusted (don't do it in production).
 
