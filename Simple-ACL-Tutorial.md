@@ -158,7 +158,7 @@ class UserMap extends EntityMap {
     
     public function permissions(User $user)
     {
-        return $this->belongsTo($user, Role::class);
+        return $this->belongsToMany($user, Permission::class);
     }
 
 }
