@@ -388,5 +388,3 @@ class UserMap {
 }
 
 ```
-
-**TIP** : You can get a new instance of your entities by invoking the **newInstance()** method on the mapper object.
