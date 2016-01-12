@@ -5,4 +5,5 @@
 4. [Mappers and Repositories](https://github.com/analogueorm/analogue/wiki/Mappers-and-Repositories)
 5. [Lazyloading vs Eagerloading](https://github.com/analogueorm/analogue/wiki/Lazy-loading-vs-Eager-Loading)
 6. [EntityMap reference](https://github.com/analogueorm/analogue/wiki/Configuring-Entity-Maps)
-7. [Advanced Recipes](https://github.com/analogueorm/analogue/wiki/Advanced-Recipes)
+7. [Events](https://github.com/analogueorm/analogue/wiki/Events)
+8. [Advanced Recipes](https://github.com/analogueorm/analogue/wiki/Advanced-Recipes)
