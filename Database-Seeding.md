@@ -1,0 +1,1 @@
+For database seeding you can use the [Analogue Factory](https://github.com/analogueorm/factory) library
