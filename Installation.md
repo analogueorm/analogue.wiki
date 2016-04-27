@@ -1,7 +1,7 @@
 Add this line to your project's composer.json file : 
 
 ```
-"Analogue/ORM": "~2.1"
+"Analogue/ORM": "~5.2"
 ```
 
 If you're using Laravel 4, there is a specific branch for it.
@@ -63,13 +63,13 @@ $analogue->addConnection($sqlite, 'sqlite');
 If you're using Laravel, Analogue will naturally use your application's database configuration. Just add the Service Provider to config/app.php :
 
 ```
-'Analogue\ORM\AnalogueServiceProvider',
+Analogue\ORM\AnalogueServiceProvider::class,
 ```
 
 If you're using facades, add this line to the aliases :
 
 ```
-'Analogue' => 'Analogue\ORM\AnalogueFacade',
+'Analogue' => Analogue\ORM\AnalogueFacade::class,
 ```
 
 You can access the Analogue object from the IoC Container :
