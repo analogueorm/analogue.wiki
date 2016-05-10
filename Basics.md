@@ -37,12 +37,12 @@ class Product implements Mappable {
 
 ```
 
->**Note** : The Mappable interface methods are only meant to be used by the Mapper. As a good pratice, you shouldn't use these methods in your own code.
+>**Note** : The Mappable interface methods are only meant to be used by the Mapper. As a good practice, you shouldn't use these methods in your own code.
 
 
 ##Entity Maps
 
-Entity Maps are configuration classes that sit next to the Entity, typically in the same namespace where it is autodected by Analogue, but you can of course set it up manually (see [Configuring Entity Maps](https://github.com/analogueorm/analogue/wiki/Configuring-Entity-Maps) ).
+Entity Maps are configuration classes that sit next to the Entity, typically in the same namespace where it is autodetected by Analogue, but you can of course set it up manually (see [Configuring Entity Maps](https://github.com/analogueorm/analogue/wiki/Configuring-Entity-Maps) ).
 
 They're used to define relationships, set a custom table name, and many other custom mapping behaviours.
 
@@ -63,7 +63,7 @@ class ProductMap extends EntityMap {
 
 ##Getting the Mapper for an Entity class
 
-Interaction with the database are handled by a Mapper object.
+Interactions with the database are handled by a Mapper object.
 
 To request a Mapper instance just call the mapper method on Analogue with the name of the class or an instance of the Entity. 
 
