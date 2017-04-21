@@ -10,7 +10,7 @@ Our database contains 5 tables :
 - role_permission (id, role_id, permission_id)
 - user_permission (id, user_id, permission_id)
 
-##Roles
+## Roles
 
 First, let's create a Role class for our roles table.
 
