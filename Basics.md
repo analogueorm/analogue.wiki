@@ -1,4 +1,4 @@
-##Entities
+## Entities
 
 An entity is an object representing an individual database record (row), identified by a primary key, and containing several attributes, which can be either a *database field*, a *Value Object* or a *Relationship*.
 
@@ -40,7 +40,7 @@ class Product implements Mappable {
 >**Note** : The Mappable interface methods are only meant to be used by the Mapper. As a good practice, you shouldn't use these methods in your own code.
 
 
-##Entity Maps
+## Entity Maps
 
 Entity Maps are configuration classes that sit next to the Entity, typically in the same namespace where it is autodetected by Analogue, but you can of course set it up manually (see [Configuring Entity Maps](https://github.com/analogueorm/analogue/wiki/Configuring-Entity-Maps) ).
 
@@ -61,7 +61,7 @@ class ProductMap extends EntityMap {
 ```
 
 
-##Getting the Mapper for an Entity class
+## Getting the Mapper for an Entity class
 
 Interactions with the database are handled by a Mapper object.
 
@@ -78,7 +78,7 @@ If you want, you can also call it statically for the same result:
 ```
 
 
-##Value Objects
+## Value Objects
 
 Value Objects in Analogue are similar to entities, but they're not tied to a database table and cannot have relationships. They are used to abstract common data types/behaviour from the sole Entity.
 
