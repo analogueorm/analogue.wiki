@@ -18,7 +18,7 @@ Then run :
 composer update
 ```
 
-##Usage
+## Usage
 
 Although Analogue is built on top of Laravel components, the package itself is framework-agnostic and can be used on its own.
 
