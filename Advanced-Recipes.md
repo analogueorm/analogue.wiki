@@ -4,7 +4,7 @@ Here are some examples on how to use Analogue's flexible architecture to solve s
 - [Nested Entities](#Nested-Entities)
 - [Single Table inheritance](#Single-Table-Inheritance)
 
-#Creating a Metadata Value Object
+# Creating a Metadata Value Object
 
 We're building a media library application, which contains Video, Song and Photo entities. We want to be able to store media metadata in each record. The problem is the number and key of metadatas will vary between each type of medias, and even between each files as different encoding format will have its own structure. 
 
@@ -204,5 +204,5 @@ class Song extends Media {
 
 ```
 
-###Nested Entities
-###Single Table Inheritance
+### Nested Entities
+### Single Table Inheritance
