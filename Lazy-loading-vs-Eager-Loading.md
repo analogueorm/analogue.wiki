@@ -1,6 +1,6 @@
 While Analogue uses lazy loading and eager loading transparently, it's important to understand the concept as using them the wrong way can have a dramatic impact on your application's performances.
 
-#Lazy Loading
+# Lazy Loading
 
 When you run a query on an entity which have relationships defined in its EntityMap, Analogue set the attributes corresponding to the relation name with a **Proxy** class. This proxy class is loaded with a prepared query statement which will be executed only if you access this property in your code.
 
@@ -21,7 +21,7 @@ foreach($users as $user)
 
 If you loop through 100 users, you'll end up with 101 queries ! 
 
-#Eager Loading
+# Eager Loading
 
 To solve this issue, you can use the with() statement in your initial query :
 
