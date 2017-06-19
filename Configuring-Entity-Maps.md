@@ -33,9 +33,9 @@ Note : the register method has to be called when bootstrapping the application, 
 
 In Laravel, place them in the boot() method of your service provider.
 
-##Options :
+## Options :
 
-###Database Table
+### Database Table
 
 Use the $table property to setup a custom table name :
 
@@ -50,7 +50,7 @@ class ProductMap extends EntityMap {
 
 ```
 
-###Primary Key
+### Primary Key
 
 Use the $primaryKey property to setup a custom primary key :
 
@@ -60,7 +60,7 @@ Use the $primaryKey property to setup a custom primary key :
 
 ```
 
-###Entity Class
+### Entity Class
 
 Use the $class property to indicate the class name of the Entity the Map is attached to.
 
@@ -70,7 +70,7 @@ Use the $class property to indicate the class name of the Entity the Map is atta
 
 ```
 
-##Timestamps and SoftDeletes
+## Timestamps and SoftDeletes
 
 Timestamps and SoftDeletes are supported via plugins. If you use Analogue with the included service provider, these plugins are automatically loaded for you.
 
@@ -81,7 +81,7 @@ $analogue->registerPlugin('Analogue\ORM\Plugins\Timestamps\TimestampsPlugin');
 $analogue->registerPlugin('Analogue\ORM\Plugins\SoftDeletes\SoftDeletesPlugin');
 ```
 
-###Timestamps 
+### Timestamps 
 
 Timestamps are two columns, *created_at* and *updated_at*, that will automatically update upon creation or update of your entity. They are *disabled* by default. To enable timestamps support :
 
@@ -101,7 +101,7 @@ Overriding timestamps column names
 
 ```
 
-###Soft Deletes
+### Soft Deletes
 
 When soft deleting an entity, it is not actually removed from your database. Instead, a deleted_at timestamp is set on the record.
 
@@ -121,7 +121,7 @@ Overriding Soft Delete column name
 
 ```
 
-####Querying deleted entities 
+#### Querying deleted entities 
 
 Softdeletes uses Scopes on the query object meaning that every call to *$mapper->query()* will only apply on the non-deleted entities.
 
@@ -133,7 +133,7 @@ $trashed = $mapper->globalQuery()->whereNotNull('deleted_at')->get();
 
 ```
 
-####Restoring entities
+#### Restoring entities
 
 The Soft Deletes plugin adds a *restore()* method to the mapper, simply pass the Entity or a Collection of entities to restore them :
 
@@ -154,7 +154,7 @@ $mapper->delete($trashed);
 
 ```
 
-##Relationships 
+## Relationships 
 
 Relationships are defined as methods on the EntityMap class. These methods are used internaly by the mapper to assign related entities & collection to your entity object. To learn how to work with related enties, check the [tutorial](#). 
 
@@ -184,7 +184,7 @@ class UserMap {
 
 ```
 
-###One to One
+### One to One
 
 - (optional) **foreign_key**: Name of the key column on the related entity.
 - (optional) **local_key**  : Name of the key on the initiating entity.
@@ -209,7 +209,7 @@ The inverse, of this relation, on the RoleMap class :
 
 ```
 
-###One to Many
+### One to Many
 
 The One to Many relation method works the same as the one to one, but results in a Collection instead of a single Entity.
 
@@ -233,7 +233,7 @@ The inverse, of this relation, on the PermissionMap class :
     }
 ```
 
-###Many to Many
+### Many to Many
 
 Many to many relationships link two Entity class through a pivot table. Example for users that can have multiple resources they share : 
 
@@ -248,7 +248,7 @@ public function resources(User $user)
 - (optional) *user_id       : key for User on the pivot table
 - (optional) *resource_id   : key for Resource on the pivot table
 
-###Has Many Through
+### Has Many Through
 
 The "has many through" relation provides a convenient short-cut for accessing distant relations via an intermediate relation. For example, a Country might have many Post through a User entity. 
 
@@ -261,7 +261,7 @@ public function posts(Country $country)
 - (optional) *country_id: key on the User table
 - (optional) *user_id   : key on the Post table
 
-###Polymorphic One To Many
+### Polymorphic One To Many
 
 Polymorphic relations allow a entities to belong to more than one other Entity class, on a single association. For example an Article or a blog Post may have a featured Image.
 
@@ -295,7 +295,7 @@ class PostMap extends Model {
 }
 ```
 
-###Polymorphic Many To Many
+### Polymorphic Many To Many
 
 In addition to traditional polymorphic relations, you may also specify many-to-many polymorphic relations. If we take our previous examples, both Article and Post could share the same Image entities.
 
@@ -345,7 +345,7 @@ class ImageMap extends EntityMap {
 
 ```
 
-###Dynamic Relationships
+### Dynamic Relationships
 
 Dynamic relationships are callbacks methods that can be added at runtime on a EntityMap class. They can be really useful when you're building a plugin-driven architecture, to allow plugin creators to link additionnal data to your core domain entities, without the need for a complex single table inheritance and/or extension mechanism.
 
@@ -359,7 +359,7 @@ $userMapper->getEntityMap()->addRelationshipMethod('avatar', function($user, $ma
 
 ```
 
-##Injecting services into Entities
+## Injecting services into Entities
 
 If you need to inject some service into an entity, you can provide an activator() method to Analogue, which it will uses when running Query to instantiate the Entity class before hydrating.
 
