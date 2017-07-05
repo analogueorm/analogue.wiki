@@ -266,7 +266,6 @@ public function posts(Country $country)
 Polymorphic relations allow a entities to belong to more than one other Entity class, on a single association. For example an Article or a blog Post may have a featured Image.
 
 ```php
-
 class ImageMap extends EntityMap {
 
     public function imageable(Image $image)
@@ -305,7 +304,7 @@ image_id (integer)
 imageable_type (string)
 imageable_id (integer)
 
-```
+```php
 class ArticleMap extends Model {
 
     public function images(Article $article)
