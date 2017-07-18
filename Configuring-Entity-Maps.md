@@ -17,7 +17,7 @@ Product
 ProductMap
 ...
 
-Alternatively, you can explicitely register the class using the Analogue::register() method. 
+Alternatively, you can explicitly register the class using the Analogue::register() method. 
 
 ```php
 
@@ -29,7 +29,17 @@ $analogue->register($entity, $entityMap)
 
 ```
 
-Note : the register method has to be called when bootstrapping the application, before the first call to Analogue::mapper() on the given entity is made. 
+Another autodetection alternative can be used if you keep your entity maps in a separate namespace.
+
+```php
+$analogue->registerMapNamespace('App\Entities\Map');
+```
+
+This will instruct Analogue to autodetect maps for your entities in the given namespace. For example, for an `App\Entities\Category` entity, it will check for the `App\Entities\Map\CategoryMap` class.
+
+You can call this method multiple times to add further map namespaces.
+
+**Note:** the register() and registerMapNamespace() methods have to be called when bootstrapping the application, before the first call to Analogue::mapper() on the given entity is made. 
 
 In Laravel, place them in the boot() method of your service provider.
 
