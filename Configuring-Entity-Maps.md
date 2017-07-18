@@ -11,10 +11,10 @@ class ProductMap extends EntityMap {
 
 If the resides in the same namespace, alongside with the entity, with the 'Map' suffix, it will be autodetected by Analogue :
 
-Category
-CategoryMap
-Product
-ProductMap
+Category  
+CategoryMap  
+Product  
+ProductMap  
 ...
 
 Alternatively, you can explicitly register the class using the Analogue::register() method. 
