@@ -130,7 +130,7 @@ class Person extends Entity {
 We also need to declare the ValueObject in the entity map :
 
 ```php
-use Analogue\ORM\Entity;
+use Analogue\ORM\EntityMap;
 
 class PersonMap extends EntityMap {
     protected $embeddables = ['identity' => Identity::class];
