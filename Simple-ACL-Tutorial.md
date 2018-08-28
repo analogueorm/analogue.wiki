@@ -111,7 +111,7 @@ $userMapper->store($bob);
 When storing Entities, Analogue parse the relationships and will create the non-existing records when needed.
 
 
-##Permissions
+## Permissions
 
 As we said earlier, we want to define permissions both for the roles and gives ourself the ability to add permissions to a user on a per case basis.
 
